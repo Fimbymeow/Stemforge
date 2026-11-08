@@ -45,7 +45,7 @@ Configure the Supabase Auth Site URL and Redirect URL allowlist deliberately:
 - local: `http://localhost:3000/auth/callback`
 - local alternate port: the exact active origin plus `/auth/callback`
 - preview: the exact dedicated preview origin plus `/auth/callback`
-- production: `https://stemforge.app/auth/callback`
+- production: `https://stemforge-6an8.vercel.app/auth/callback`
 
 Set `STEMFORGE_AUTH_SITE_URL` to the matching origin for each deployment. Avoid broad production wildcards. Hosted email/password authentication should retain email confirmation. Signup and recovery email delivery also need Supabase's development mail service or a configured production SMTP provider.
 

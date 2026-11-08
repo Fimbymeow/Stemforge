@@ -4,7 +4,9 @@ import { currentAttempt, QUESTION_IDS, seedStoredProgress, v3Payload } from "./f
 test("enabled account navigation hydrates without console or page errors", async ({ page, seriousBrowserErrors }) => {
   await page.goto("/dashboard");
 
-  await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
+  const accountNavigation = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account", exact: true });
+  await expect(accountNavigation).toBeVisible();
+  await expect(accountNavigation).toHaveAttribute("href", "/account?next=%2Fdashboard");
   await expect(page.getByTestId("dashboard-current-stage")).toHaveText("Practice \u00b7 Question 1 of 8");
   expect(seriousBrowserErrors).toEqual([]);
 });
@@ -125,7 +127,7 @@ test("OAuth cancellation is calm, sanitized and preserves only a safe return", a
   expect(seriousBrowserErrors).toEqual([]);
 });
 
-test("meaningful guest progress gets one dismissible non-blocking protection prompt", async ({ page, seriousBrowserErrors }) => {
+test("meaningful guest progress stays local with an explicit account-protection route", async ({ page, seriousBrowserErrors }) => {
   await page.route("**/api/progress/sync/context", (route) => route.fulfill({
     status: 200,
     contentType: "application/json",
@@ -134,19 +136,19 @@ test("meaningful guest progress gets one dismissible non-blocking protection pro
   await seedStoredProgress(page, v3Payload([currentAttempt(QUESTION_IDS[0], 1)]));
   await page.goto("/dashboard");
 
-  const prompt = page.getByTestId("guest-progress-protection");
-  await expect(prompt).toContainText("Your progress currently lives on this browser");
   await expect(page.getByTestId("dashboard-progress-summary")).toBeVisible();
   await expect(page.getByTestId("dashboard-courses-section")).toHaveCount(0);
-  const protection = await prompt.boundingBox();
-  expect(protection).not.toBeNull();
-  const activity = await page.getByTestId("dashboard-activity-summary").boundingBox();
-  expect(activity).not.toBeNull();
-  expect(protection!.y).toBeGreaterThanOrEqual(activity!.y + activity!.height);
-  await prompt.getByRole("button", { name: "Dismiss account protection reminder" }).click();
-  await expect(prompt).toHaveCount(0);
-  await page.reload();
-  await expect(prompt).toHaveCount(0);
+  await expect(page.getByTestId("guest-progress-protection")).toHaveCount(0);
+
+  const accountNavigation = page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Account", exact: true });
+  await expect(accountNavigation).toHaveAttribute("href", "/account?next=%2Fdashboard");
+  await accountNavigation.click();
+
+  await expect(page).toHaveURL(/\/account\?next=%2Fdashboard$/);
+  await expect(page.getByTestId("signed-out-account-actions").getByRole("link", { name: "Sign in", exact: true })).toHaveAttribute("href", "/account/sign-in?next=%2Fdashboard");
+  const guestContext = page.getByTestId("signed-out-guest-context");
+  await expect(guestContext).toContainText("Guest progress stays on this browser");
+  await expect(guestContext).toContainText("You can keep learning without an account.");
   expect(seriousBrowserErrors).toEqual([]);
 });
 
@@ -172,5 +174,5 @@ test("signed-in context never receives the guest protection prompt", async ({ pa
 async function expectAccountActionStyle(locator: import("@playwright/test").Locator) {
   await expect(locator).toBeVisible();
   expect(await locator.evaluate((element) => getComputedStyle(element).textTransform)).toBe("none");
-  expect(await locator.evaluate((element) => getComputedStyle(element).borderRadius)).toBe("8px");
+  expect(await locator.evaluate((element) => getComputedStyle(element).borderRadius)).toBe("4px");
 }
