@@ -8,12 +8,14 @@ export function deriveQuestionSupportPresentation({
   hasHint,
   hintViewed,
   solutionViewed,
+  supportRestricted = false,
 }: {
   hasHint: boolean;
   hintViewed: boolean;
   solutionViewed: boolean;
+  supportRestricted?: boolean;
 }): QuestionSupportPresentation {
-  if (!hasHint || solutionViewed) {
+  if (supportRestricted || !hasHint || solutionViewed) {
     return {
       showHintPanel: false,
       showHintControl: false,

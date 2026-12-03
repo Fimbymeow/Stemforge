@@ -6,7 +6,7 @@ test("Question Bank opens directly into compact discovery with published-only fi
   await page.goto(bank);
   await expect(page.getByRole("heading", { name: "Question Bank", exact: true })).toBeVisible();
   await expect(page.getByText("Best next step")).toHaveCount(0);
-  await expect(page.getByText("72 questions available")).toBeVisible();
+  await expect(page.getByText("67 questions available")).toBeVisible();
   await page.getByLabel("Course area").selectOption({ label: "Calculus" });
   await page.getByLabel("Specification area").selectOption({ label: "Differentiation" });
   await page.getByRole("button", { name: "Skills: All skills" }).click();
@@ -15,7 +15,7 @@ test("Question Bank opens directly into compact discovery with published-only fi
   await expect(page.getByRole("group", { name: "Stages" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "8 matching questions" })).toBeVisible();
   await page.getByRole("button", { name: "Reset filters" }).click();
-  await expect(page.getByRole("heading", { name: "72 matching questions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "67 matching questions" })).toBeVisible();
 });
 
 test("skill filter state is shareable through the URL and legacy stage parameters are discarded", async ({ page }) => {
@@ -166,7 +166,7 @@ for (const width of [1440, 1024, 390, 375, 320]) {
   test(`Design V2 Question Bank controls, maths and restrained motion remain usable at ${width}px`, async ({ page, seriousBrowserErrors }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(bank);
-    await expect(page.getByText("72 questions available")).toBeVisible();
+    await expect(page.getByText("67 questions available")).toBeVisible();
     const row = page.getByTestId("question-bank-row").first();
     await expect(row.getByTestId("question-bank-math-excerpt").locator(".katex").first()).toBeVisible();
     await row.getByRole("button", { name: "Preview", exact: true }).focus();

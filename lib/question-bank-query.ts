@@ -3,6 +3,7 @@ import type { ResolvedQuestionContext, ResolvedSkillPath } from "@/lib/content-r
 import { createContentResolver } from "@/lib/content-resolver";
 import { calculateSkillPathProgress, createQuestionProgressIndex, getQuestionProgressForVersionFromIndex } from "@/lib/progress/calculations";
 import type { ProgressEvidence, QuestionProgressState, SkillPathProgress } from "@/lib/progress/types";
+import { isOrdinaryLearnerSelectableQuestion } from "@/lib/questions/question-pedagogy";
 
 export type QuestionBankProgressFilter = "all" | "not-started" | "in-progress" | "completed" | "review-recommended" | "previously-incorrect";
 export type QuestionBankStageFilter = "all" | LearningStageName;
@@ -165,6 +166,7 @@ export function queryAvailableQuestionBankQuestions(
   const skillPathIds = query.skillPathIds?.length ? new Set(query.skillPathIds) : null;
   const stageIds = query.stageIds?.length ? new Set(query.stageIds) : null;
   const entries = resolver.getQuestions().flatMap((question) => {
+    if (!isOrdinaryLearnerSelectableQuestion(question)) return [];
     const context = resolver.getQuestionContext(question.id);
     if (!context?.skillPath.isAvailable) return [];
     if (context.subject.subjectSlug !== query.subjectSlug) return [];

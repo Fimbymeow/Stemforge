@@ -136,7 +136,9 @@ test("recommendations, practice and active Question Bank queries ignore placehol
   );
   assert.equal(practice.eligible.length, 72);
   const bank = queryAvailableQuestionBankQuestions(resolver, evidence(), { subjectSlug: "higher-maths" });
-  assert.equal(bank.length, 72);
+  // The complete canonical pool remains eligible to the system, while three
+  // Tangents diagnostics and two mastery checks are protected from browsing.
+  assert.equal(bank.length, 67);
   assert(
     bank.every((entry) =>
       ["basic-differentiation", "chain-rule", "tangents-and-normals"].includes(entry.context.skillPath.slug),

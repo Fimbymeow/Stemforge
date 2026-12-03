@@ -19,7 +19,10 @@ export type PracticeSessionOrigin =
   | "working_context_practice"
   | "retry_incorrect"
   | "retry_skipped"
-  | "scheduled_review";
+  | "scheduled_review"
+  | "adaptive_tangents"
+  | "tangents_diagnostic"
+  | "tangents_mastery";
 export type PracticeTiming = { type: "untimed" } | { type: "timed"; timeLimitSeconds: number; elapsedSeconds: number };
 
 export type PracticeQuestionReference = {
@@ -42,6 +45,8 @@ export type PracticeSelectionMetadata = {
   excludedByReason: Record<string, number>;
   includedPathIds: string[];
   createdAt: string;
+  adaptiveReason?: string;
+  adaptiveKind?: "diagnostic" | "remediation" | "target_practice" | "mastery" | "manual";
 };
 
 export type PracticeSession = {

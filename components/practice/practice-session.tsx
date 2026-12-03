@@ -219,6 +219,7 @@ export function PracticeSession({ sessionId }: { sessionId: string }) {
           returnHref: `/practice/session/${session.sessionId}`,
           currentSelfAssessment: currentStatus.selfAssessment,
           onEvidenceRecorded: handleEvidenceRecorded,
+          supportRestricted: session.origin === "tangents_mastery",
         }}
       />
       {finishDialog}

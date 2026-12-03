@@ -1,5 +1,6 @@
 import { canonicalContent, type CanonicalContentSource } from "@/data/canonical-content";
 import { discoverEligiblePracticeQuestions } from "@/lib/practice/practice-eligibility";
+import { isOrdinaryLearnerSelectableQuestion } from "@/lib/questions/question-pedagogy";
 import {
   PRACTICE_SESSION_SCHEMA_VERSION,
   type PracticeSession,
@@ -17,14 +18,19 @@ export function createCustomPracticeSession(
   options: {
     source?: CanonicalContentSource;
     now?: Date;
-    origin?: Extract<PracticeSessionOrigin, "question_bank_custom" | "subject_review">;
+    origin?: Extract<PracticeSessionOrigin, "question_bank_custom" | "subject_review" | "adaptive_tangents" | "tangents_diagnostic" | "tangents_mastery">;
+    allowSystemControlledQuestions?: boolean;
+    adaptiveReason?: string;
+    adaptiveKind?: PracticeSession["selectionMetadata"]["adaptiveKind"];
   } = {},
 ): CustomPracticeResult {
   const source = options.source ?? canonicalContent;
   const now = options.now ?? new Date();
   const uniqueIds = [...new Set(selectedQuestionIds)];
   const selected = new Set(uniqueIds);
-  const eligible = discoverEligiblePracticeQuestions(source).eligible.filter((item) => selected.has(item.question.id));
+  const eligible = discoverEligiblePracticeQuestions(source).eligible
+    .filter((item) => selected.has(item.question.id))
+    .filter((item) => options.allowSystemControlledQuestions || isOrdinaryLearnerSelectableQuestion(item.question));
   const removedCount = uniqueIds.length - eligible.length;
   if (!eligible.length) return { session: null, removedCount, validQuestionIds: [] };
   const subjectIds = [...new Set(eligible.map((item) => item.reference.subjectId))];
@@ -61,6 +67,8 @@ export function createCustomPracticeSession(
       excludedByReason: removedCount ? { unavailable_selection: removedCount } : {},
       includedPathIds,
       createdAt: stamp,
+      adaptiveReason: options.adaptiveReason,
+      adaptiveKind: options.adaptiveKind,
     },
     skippedQuestionIds: [],
   };

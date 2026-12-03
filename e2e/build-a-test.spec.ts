@@ -40,7 +40,7 @@ test("requirement tree keeps official scope visible while making live coverage e
   await tangent.check();
   await expect(tangent).toBeChecked();
   await expect(page.getByTestId("area-availability-calculus")).toContainText("1 selected");
-  await expect(calculus.locator('label[data-availability="available"]').filter({ has: tangent })).toContainText("21 matching questions");
+  await expect(calculus.locator('label[data-availability="available"]').filter({ has: tangent })).toContainText("18 matching questions");
 });
 
 test("Chain Rule builds an exact normal Practice Session without widening evidence ownership", async ({ page }) => {

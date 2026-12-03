@@ -1,4 +1,5 @@
 import { PracticeSetup } from "@/components/practice/practice-setup";
+import { TangentsAdaptivePracticeSetup } from "@/components/practice/tangents-adaptive-practice-setup";
 import { parseWorkingContextPathId } from "@/lib/working-context";
 
 export default async function PracticePage({
@@ -10,6 +11,7 @@ export default async function PracticePage({
   const path = Array.isArray(query.path) ? query.path[0] : query.path;
   const review = Array.isArray(query.review) ? query.review[0] : query.review;
   const workingContextPathId = parseWorkingContextPathId(path);
+  if (workingContextPathId === "tangents-and-normals" && review !== "1") return <TangentsAdaptivePracticeSetup />;
   return <PracticeSetup
     workingContextPathId={workingContextPathId}
     invalidWorkingContextPath={typeof path === "string" && path.length > 0 && !workingContextPathId}

@@ -47,7 +47,7 @@ test("planned paths have no learning workspace while existing deep links remain 
 
 test("Question Bank keeps active questions usable and groups future coverage broadly", async ({ page }) => {
   await page.goto("/subjects/higher-maths/question-bank");
-  await expect(page.getByRole("heading", { name: "72 matching questions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "67 matching questions" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Open Differentiate a power" })).toBeVisible();
   await page.getByText("Future Higher Maths coverage", { exact: true }).click();
   await expect(page.getByText("Algebra and Trigonometry", { exact: true })).toBeVisible();

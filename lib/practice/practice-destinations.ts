@@ -10,6 +10,9 @@ const ORIGIN_LABELS: Record<PracticeSessionOrigin, string> = {
   retry_incorrect: "Retry incorrect",
   retry_skipped: "Retry skipped",
   scheduled_review: "Review",
+  adaptive_tangents: "Recommended Tangents practice",
+  tangents_diagnostic: "Tangents quick check",
+  tangents_mastery: "Tangents mastery check",
 };
 
 export function practiceOriginLabel(origin: PracticeSessionOrigin) {

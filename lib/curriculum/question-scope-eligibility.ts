@@ -5,6 +5,7 @@ import { validateQuestionCurriculumMetadata } from "@/lib/curriculum/question-cu
 import { contentResolver, createContentResolver } from "@/lib/content-resolver";
 import { checkPracticeEligibility, discoverEligiblePracticeQuestions } from "@/lib/practice/practice-eligibility";
 import type { EligiblePracticeQuestion, PracticeEligibilityReason } from "@/lib/practice/practice-types";
+import { isOrdinaryLearnerSelectableQuestion } from "@/lib/questions/question-pedagogy";
 
 export type QuestionScopePolicy = "strict" | "prerequisite_aware" | "full_course";
 
@@ -96,6 +97,10 @@ export function getEligibleQuestionPoolForScope(input: {
   const excludedByReason = { ...globallyEligible.excludedByReason };
 
   for (const candidate of globallyEligible.eligible) {
+    if (!isOrdinaryLearnerSelectableQuestion(candidate.question)) {
+      excludedByReason.system_controlled_role = (excludedByReason.system_controlled_role ?? 0) + 1;
+      continue;
+    }
     const result = checkQuestionEligibilityForScope({
       question: candidate.question,
       selectedAssessmentSkillIds,

@@ -22,6 +22,9 @@ const PRACTICE_ORIGINS = [
   "retry_incorrect",
   "retry_skipped",
   "scheduled_review",
+  "adaptive_tangents",
+  "tangents_diagnostic",
+  "tangents_mastery",
 ] as const satisfies readonly PracticeSessionOrigin[];
 
 export function isPracticeSession(value: unknown): value is PracticeSession {
@@ -171,6 +174,8 @@ function isSelectionMetadata(value: unknown, questionCount: number): value is Pr
     isCountRecord(metadata.excludedByReason) &&
     Array.isArray(metadata.includedPathIds) &&
     metadata.includedPathIds.every(isNonEmptyString) &&
+    (metadata.adaptiveReason === undefined || typeof metadata.adaptiveReason === "string") &&
+    (metadata.adaptiveKind === undefined || isOneOf(metadata.adaptiveKind, ["diagnostic", "remediation", "target_practice", "mastery", "manual"] as const)) &&
     isTimestamp(metadata.createdAt);
 }
 

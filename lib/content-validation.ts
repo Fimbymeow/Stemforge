@@ -546,6 +546,13 @@ function validateQuestion(question: Question, location: string, issue: IssueWrit
   if (!new Set(["multiple_choice", "numerical", "algebraic", "written", "multi_step", "graph_structured", "nature_table"]).has(question.answerType)) issue("error", "invalid-answer-type", `Question "${question.id}" has an unsupported answer type.`, location);
   if (!Number.isInteger(question.marks) || question.marks <= 0) issue("error", "invalid-marks", `Question "${question.id}" must have positive whole-number marks.`, location);
   if (!Number.isInteger(question.displayOrder) || question.displayOrder <= 0) issue("error", "invalid-display-order", `Question "${question.id}" must have a positive whole-number displayOrder.`, location);
+  if (question.role && !new Set(["diagnostic", "foundation", "bridge", "authentic_exam", "mastery"]).has(question.role)) issue("error", "invalid-question-role", `Question "${question.id}" has an unsupported pedagogical role.`, location);
+  if (question.difficulty !== undefined && (![1, 2, 3, 4, 5].includes(question.difficulty) || !Number.isInteger(question.difficulty))) issue("error", "invalid-question-difficulty", `Question "${question.id}" difficulty must be a whole number from 1 to 5.`, location);
+  if (question.supportLevel && !new Set(["scaffolded", "partial", "independent"]).has(question.supportLevel)) issue("error", "invalid-question-support-level", `Question "${question.id}" has an unsupported support level.`, location);
+  if (question.provenance) {
+    if (!new Set(["orthic_original", "qualifications_scotland", "third_party"]).has(question.provenance.origin)) issue("error", "invalid-question-provenance-origin", `Question "${question.id}" has an unsupported provenance origin.`, location);
+    if (!new Set(["owned", "qualifications_scotland_owned", "third_party_present", "cleared", "excluded"]).has(question.provenance.licenceStatus)) issue("error", "invalid-question-licence-status", `Question "${question.id}" has an unsupported licence status.`, location);
+  }
   if (!Array.isArray(question.acceptedAnswers)) {
     issue("error", "invalid-accepted-answers", `Question "${question.id}" acceptedAnswers must be an array.`, location);
     return;

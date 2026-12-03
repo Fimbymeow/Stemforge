@@ -50,7 +50,7 @@ test("Higher Maths opens an unscoped Question Bank from its course actions", asy
   await page.goto("/subjects/higher-maths");
   await page.getByTestId("question-bank-destination").click();
   await expect(page).toHaveURL("/subjects/higher-maths/question-bank");
-  await expect(page.getByRole("heading", { name: "72 matching questions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "67 matching questions" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Remove .* filter/ })).toHaveCount(0);
 });
 

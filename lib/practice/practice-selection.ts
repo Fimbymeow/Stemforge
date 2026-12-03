@@ -4,6 +4,7 @@ import { getQuestionProgressForVersion } from "@/lib/progress/calculations";
 import type { ProgressEvidence } from "@/lib/progress/types";
 import { isGradedAttempt, isGradedIncorrectAttempt } from "@/lib/progress/attempt-outcomes";
 import { discoverEligiblePracticeQuestions } from "@/lib/practice/practice-eligibility";
+import { isOrdinaryLearnerSelectableQuestion } from "@/lib/questions/question-pedagogy";
 import {
   MAX_PRACTICE_QUESTIONS,
   PRACTICE_SESSION_SCHEMA_VERSION,
@@ -30,7 +31,7 @@ export function createPracticeSessionSelection(
   const now = input.now ?? new Date();
   const requestedCount = clampQuestionCount(input.requestedCount);
   const discovered = discoverEligiblePracticeQuestions(source);
-  const courseFiltered = discovered.eligible.filter((item) => item.reference.courseId === input.courseId);
+  const courseFiltered = discovered.eligible.filter((item) => item.reference.courseId === input.courseId && isOrdinaryLearnerSelectableQuestion(item.question));
   const pathFiltered = input.selectedPathIds.length
     ? courseFiltered.filter((item) => input.selectedPathIds.includes(item.reference.pathId))
     : courseFiltered;

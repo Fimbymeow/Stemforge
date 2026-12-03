@@ -56,6 +56,7 @@ export type QuestionWorkspaceSessionConfig = {
   returnHref: string;
   currentSelfAssessment: GuidedSelfAssessmentOutcome | null;
   onEvidenceRecorded?: () => void | Promise<void>;
+  supportRestricted?: boolean;
 };
 
 type WorkspaceProps = {
@@ -156,6 +157,7 @@ function QuestionWorkspaceCore({
     hasHint: question.hint.trim().length > 0,
     hintViewed,
     solutionViewed: solutionVisible,
+    supportRestricted: session?.supportRestricted,
   });
   const usesRichMathInput = question.answerType === "algebraic" && hasRichMathInputProfile(question.marking);
   const mathInputCapabilities = useMemo(() => deriveMathInputCapabilities(question), [question]);

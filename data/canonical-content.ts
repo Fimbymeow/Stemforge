@@ -1,6 +1,7 @@
 import { higherMathsDifferentiationQuestions } from "@/content/questions/higher-maths/basic-differentiation";
 import { higherMathsChainRuleQuestions } from "@/content/questions/higher-maths/chain-rule";
 import { higherMathsTangentsAndNormalsQuestions } from "@/content/questions/higher-maths/tangents-and-normals";
+import { applyTangentsAdaptiveMetadata } from "@/data/curriculum/higher-mathematics/tangents-adaptive-metadata";
 import { higherMaths } from "@/data/higher-maths";
 import { higherPhysics } from "@/data/higher-physics";
 import type { Question, Subject } from "@/data/types";
@@ -56,6 +57,6 @@ export const canonicalContent: CanonicalContentSource = {
   questions: [
     ...higherMathsDifferentiationQuestions,
     ...higherMathsChainRuleQuestions,
-    ...higherMathsTangentsAndNormalsQuestions,
+    ...applyTangentsAdaptiveMetadata(higherMathsTangentsAndNormalsQuestions),
   ],
 };

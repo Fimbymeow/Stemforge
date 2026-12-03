@@ -217,6 +217,20 @@ export type QuestionOption = {
   value: string;
 };
 
+export type QuestionRole = "diagnostic" | "foundation" | "bridge" | "authentic_exam" | "mastery";
+export type QuestionDifficulty = 1 | 2 | 3 | 4 | 5;
+export type QuestionSupportLevel = "scaffolded" | "partial" | "independent";
+export type QuestionLicenceStatus = "owned" | "qualifications_scotland_owned" | "third_party_present" | "cleared" | "excluded";
+
+export type QuestionProvenance = {
+  origin: "orthic_original" | "qualifications_scotland" | "third_party";
+  licenceStatus: QuestionLicenceStatus;
+  year?: number;
+  paper?: string;
+  questionIdentifier?: string;
+  sourceReference?: string;
+};
+
 export type Question = {
   id: string;
   questionVersion: QuestionVersion;
@@ -239,6 +253,11 @@ export type Question = {
   answerFields?: MultipartFieldMarkingContract[];
   /** Optional per-question dependencies that do not become universal SkillPath prerequisites. */
   curriculum?: QuestionCurriculumMetadata;
+  /** Optional Practice V2 pedagogy. Legacy questions receive safe runtime defaults. */
+  role?: QuestionRole;
+  difficulty?: QuestionDifficulty;
+  supportLevel?: QuestionSupportLevel;
+  provenance?: QuestionProvenance;
   correctAnswer: string;
   acceptedAnswers: string[];
   options?: QuestionOption[];
